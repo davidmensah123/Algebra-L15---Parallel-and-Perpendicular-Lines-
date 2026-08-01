@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE: Parallel & Perpendicular Lines</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Kalam -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- MathJax for rendering TeX formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)'], ['$', '$']],
+                displayMath: [['\\[', '\\]'], ['$$', '$$']]
+            },
+            options: {
+                enableMenu: false
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .handwritten {
+            font-family: 'Kalam', cursive;
+        }
+        /* Grey school graph grid background */
+        .grid-bg {
+            background-color: #f1f5f9;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="grid-bg min-h-screen text-slate-800 flex flex-col pb-12">
+
+    <!-- Header Progress Tracker -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-4 border-indigo-600 shadow-md px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2 mt-1">
+                    <i class="fa-solid fa-route text-indigo-600"></i> GCSE: Parallel &amp; Perpendicular Lines
+                </h1>
+                <p class="text-xs text-slate-500 font-semibold mt-0.5">Parallel Gradients ($m_1=m_2$), Perpendicular Lines ($m_1 m_2 = -1$), Distance Formula ($d=\sqrt{\Delta x^2 + \Delta y^2}$) &amp; Enclosed Areas</p>
+            </div>
+            
+            <!-- Dynamic progress tracker -->
+            <div class="flex items-center gap-4 bg-slate-50 border-2 border-slate-200 rounded-xl p-3 shadow-inner">
+                <div class="text-right">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Milestones Met</p>
+                    <p class="text-sm font-extrabold text-indigo-800" id="progress-score">0 / 22 Tasks Completed</p>
+                </div>
+                <div class="w-24 md:w-32 bg-slate-200 h-3.5 rounded-full overflow-hidden relative border border-slate-300">
+                    <div id="progress-bar-fill" class="bg-indigo-600 h-full w-0 transition-all duration-700"></div>
+                </div>
+                <div class="pl-2 border-l-2 border-slate-300 text-center">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Total Score</p>
+                    <p class="text-base font-black text-amber-500 flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-star animate-pulse"></i> 
+                        <span id="stars-count" class="text-slate-900">0</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Toast Popup -->
+    <div id="notification-toast" class="fixed top-24 right-4 z-50 max-w-sm w-full bg-slate-900 text-white p-4 rounded-xl shadow-2xl border-2 border-indigo-500 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none flex items-start gap-3">
+        <div class="p-1 rounded-full bg-indigo-600" id="toast-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <div>
+            <h4 class="font-bold text-sm" id="toast-title">Notice</h4>
+            <p class="text-xs text-slate-300 mt-0.5" id="toast-message">Feedback statement.</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 mt-8 space-y-8">
+
+        <!-- Learning Objectives Card -->
+        <section class="bg-indigo-50/90 backdrop-blur-sm border-2 border-indigo-200 rounded-2xl p-6 relative overflow-hidden shadow-sm">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-100/50 rounded-full -mr-8 -mt-8 flex items-center justify-center">
+                <i class="fa-solid fa-compass-drafting text-indigo-300 text-6xl"></i>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-xl shadow-md shrink-0">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div class="z-10 w-full">
+                    <h2 class="text-xl font-bold text-slate-900 tracking-tight">Learning Objectives</h2>
+                    <p class="text-xs text-indigo-900 font-semibold mt-1">Master parallel and perpendicular line criteria, distance geometry, and enclosed region areas:</p>
+                    
+                    <!-- Formatting Instruction Banner -->
+                    <div class="mt-3 p-3 bg-amber-100/80 border border-amber-300 rounded-xl text-xs text-amber-900 font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-keyboard text-amber-700 text-sm"></i>
+                        <span><strong>Formatting Guide:</strong> Give line equations in form $y=mx+c$ or $ax+by=c$ as requested. Simplify fractions (e.g., <code>1/2</code> or <code>-0.5</code>). Write coordinates like <strong><code>(4, 7)</code></strong>!</span>
+                    </div>
+
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 text-xs font-semibold text-slate-700">
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-indigo-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Identify parallel lines by matching gradients ($m_1 = m_2$).</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-indigo-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Calculate perpendicular gradients using negative reciprocals ($m_2 = -\frac{1}{m_1}$).</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-indigo-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Find line segment lengths using Pythagoras: $d = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$.</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-indigo-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Calculate areas of triangles enclosed by intersecting lines and coordinate axes.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Parallel Lines -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-indigo-600"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-700 text-xl font-black">1</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Parallel Lines</h2>
+                    <p class="text-sm text-slate-500">Understanding parallel slope equality ($m_1 = m_2$) and constructing parallel line equations.</p>
+                </div>
+            </div>
+
+            <!-- Concept Rule Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 text-xs">
+                <div class="bg-indigo-50/80 p-4 rounded-xl border border-indigo-200 space-y-1.5">
+                    <div class="flex items-center gap-2 text-indigo-900 font-bold text-sm">
+                        <i class="fa-solid fa-equals text-indigo-600"></i>
+                        <span>Parallel Line Criterion</span>
+                    </div>
+                    <p class="text-slate-600">Parallel lines never intersect and always maintain identical steepness.</p>
+                    <p class="font-mono text-indigo-800 font-bold">Rule: $L_1 \parallel L_2 \iff m_1 = m_2$</p>
+                    <p class="text-slate-500 text-[11px]">Note: If two lines have identical $m$ AND identical $c$, they are the same line, not distinct parallel lines!</p>
+                </div>
+
+                <div class="bg-indigo-50/80 p-4 rounded-xl border border-indigo-200 space-y-1.5">
+                    <div class="flex items-center gap-2 text-indigo-900 font-bold text-sm">
+                        <i class="fa-solid fa-pen-clip text-indigo-600"></i>
+                        <span>Finding Parallel Line Equations</span>
+                    </div>
+                    <p class="text-slate-600">Given line $y = 5x - 2$, any parallel line $L_2$ has gradient $m = 5$.</p>
+                    <p class="font-mono text-indigo-800 font-bold">If $L_2$ passes through $(4, 7) \implies 7 = 5(4) + c \implies c = -13 \implies y = 5x - 13$.</p>
+                </div>
+            </div>
+
+            <!-- Step-by-Step Worked Example -->
+            <div class="bg-indigo-50/90 border-2 border-indigo-300 rounded-2xl p-5 mb-6 space-y-4 shadow-sm">
+                <div class="flex items-center gap-2 text-indigo-900 font-bold text-sm">
+                    <i class="fa-solid fa-graduation-cap text-indigo-600 text-base"></i>
+                    <span>Worked Example: Finding a Parallel Line Equation</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-indigo-200 space-y-2 text-xs font-mono">
+                    <p class="font-sans font-bold text-slate-800">Problem: $L_1$ has equation $4x + 2y = 10$. Line $L_2$ is parallel to $L_1$ and passes through $(5, -2)$. Find $L_2$ in form $y = mx + c$ and integer form $ax + by = c$.</p>
+                    <div class="bg-indigo-50 p-3 rounded-lg text-slate-800 space-y-1 text-[11px]">
+                        <p>1. Rearrange $L_1$ to find gradient: $2y = -4x + 10 \implies y = -2x + 5 \implies m_1 = -2$.</p>
+                        <p>2. Since $L_2 \parallel L_1 \implies m_2 = -2$.</p>
+                        <p>3. Substitute point $(5, -2)$: $-2 = -2(5) + c \implies -2 = -10 + c \implies c = 8$.</p>
+                        <p class="font-bold text-indigo-900">Slope-intercept form: $y = -2x + 8$</p>
+                        <p class="font-bold text-indigo-900">Integer general form: $2x + y = 8$</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 1: Parallel Lines Drills -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                <span class="px-2.5 py-0.5 bg-indigo-600 text-white rounded font-bold text-[10px] uppercase tracking-wider block w-max">Task 1: Parallel Line Drills</span>
+                <p class="text-xs text-slate-600 font-medium">Solve the following parallel line problems:</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-bold">
+                    
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-700 block">a) Is \(y=4x-2\) parallel to \(2y=8x+6\)? (Yes/No)</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t1a"></i>
+                            <input type="text" id="t1a" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                            <button onclick="checkAnswer('t1a', ['yes', 'true'])" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-700 block">b) Line parallel to \(y=5x+1\) passing through \((0, -4)\).</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t1b"></i>
+                            <input type="text" id="t1b" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                            <button onclick="checkAnswer('t1b', ['y=5x-4', 'y=5x - 4'])" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-700 block">c) Line parallel to \(y=3x-1\) passing through \((2, 10)\).</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t1c"></i>
+                            <input type="text" id="t1c" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                            <button onclick="checkAnswer('t1c', ['y=3x+4', 'y=3x + 4'])" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-700 block">d) Line parallel to \(6x+2y=9\) through \((4, -1)\) as \(y=mx+c\).</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t1d"></i>
+                            <input type="text" id="t1d" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                            <button onclick="checkAnswer('t1d', ['y=-3x+11', 'y=-3x + 11'])" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Perpendicular Lines -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-emerald-600"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700 text-xl font-black">2</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Perpendicular Lines</h2>
+                    <p class="text-sm text-slate-500">Understanding negative reciprocal gradients ($m_1 m_2 = -1$) and perpendicular geometry.</p>
+                </div>
+            </div>
+
+            <!-- Concept Rule Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 text-xs">
+                <div class="bg-emerald-50/80 p-4 rounded-xl border border-emerald-200 space-y-1.5">
+                    <div class="flex items-center gap-2 text-emerald-900 font-bold text-sm">
+                        <i class="fa-solid fa-arrows-to-dot text-emerald-600"></i>
+                        <span>The Negative Reciprocal Rule</span>
+                    </div>
+                    <p class="text-slate-600">Perpendicular lines meet at a right angle ($90^\circ$). Their gradients are negative reciprocals of each other.</p>
+                    <p class="font-mono text-emerald-800 font-bold">Rule: $m_1 \cdot m_2 = -1 \iff m_2 = -\frac{1}{m_1}$</p>
+                    <p class="text-slate-500 text-[11px]">Examples: Gradient $3 \to -\frac{1}{3}$; Gradient $-\frac{2}{5} \to \frac{5}{2} = 2.5$.</p>
+                </div>
+
+                <div class="bg-emerald-50/80 p-4 rounded-xl border border-emerald-200 space-y-1.5">
+                    <div class="flex items-center gap-2 text-emerald-900 font-bold text-sm">
+                        <i class="fa-solid fa-shapes text-emerald-600"></i>
+                        <span>Classification Criteria</span>
+                    </div>
+                    <p class="text-slate-600">Given two lines $L_1, L_2$ with gradients $m_1, m_2$:</p>
+                    <ul class="list-disc list-inside text-slate-700 space-y-0.5 font-mono text-[11px]">
+                        <li><strong>Parallel:</strong> $m_1 = m_2$ (and $c_1 \neq c_2$)</li>
+                        <li><strong>Perpendicular:</strong> $m_1 \cdot m_2 = -1$</li>
+                        <li><strong>Neither:</strong> Otherwise</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step-by-Step Worked Example -->
+            <div class="bg-emerald-50/90 border-2 border-emerald-300 rounded-2xl p-5 mb-6 space-y-4 shadow-sm">
+                <div class="flex items-center gap-2 text-emerald-900 font-bold text-sm">
+                    <i class="fa-solid fa-graduation-cap text-emerald-600 text-base"></i>
+                    <span>Worked Example: Perpendicular Line Equation</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-emerald-200 space-y-2 text-xs font-mono">
+                    <p class="font-sans font-bold text-slate-800">Problem: Find the equation of the line perpendicular to $y = 2x + 3$ passing through $(4, 7)$. Express in form $ax + by + c = 0$.</p>
+                    <div class="bg-emerald-50 p-3 rounded-lg text-slate-800 space-y-1 text-[11px]">
+                        <p>1. Given gradient $m_1 = 2 \implies m_\perp = -\frac{1}{2} = -0.5$.</p>
+                        <p>2. Use point-slope form with $(4, 7)$: $y - 7 = -\frac{1}{2}(x - 4)$.</p>
+                        <p>3. Multiply by 2: $2(y - 7) = -1(x - 4) \implies 2y - 14 = -x + 4$.</p>
+                        <p class="font-bold text-emerald-900">Rearrange to integer form: $x + 2y - 18 = 0$</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 2: Perpendicular Lines Drills -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                <span class="px-2.5 py-0.5 bg-emerald-600 text-white rounded font-bold text-[10px] uppercase tracking-wider block w-max">Task 2: Perpendicular Lines Drills</span>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-bold">
+                    
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-700 block">a) Perpendicular gradient to slope \(m = 4\).</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t2a"></i>
+                            <input type="text" id="t2a" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                            <button onclick="checkAnswer('t2a', ['-1/4', '-0.25', '-1 / 4'])" class="px-2.5 py-1 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-700 block">b) Classify \(y=3x+1\) and \(y=-\frac{1}{3}x+4\): (Parallel/Perpendicular/Neither)</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t2b"></i>
+                            <input type="text" id="t2b" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                            <button onclick="checkAnswer('t2b', ['perpendicular'])" class="px-2.5 py-1 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-700 block">c) Perpendicular line to \(y=2x+1\) through \((2, 5)\) as \(y=mx+c\).</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t2c"></i>
+                            <input type="text" id="t2c" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                            <button onclick="checkAnswer('t2c', ['y=-0.5x+6', 'y=-1/2x+6', 'y=-0.5x + 6'])" class="px-2.5 py-1 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-700 block">d) Perpendicular line to \(y=3x+5\) through \((0, 5)\) as \(y=mx+c\).</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t2d"></i>
+                            <input type="text" id="t2d" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                            <button onclick="checkAnswer('t2d', ['y=-1/3x+5', 'y=-0.33x+5', 'y=-1/3x + 5'])" class="px-2.5 py-1 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive Visualizer -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-slate-800"></div>
+            <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-800 text-xl font-black">3</div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Determining Gradient, Intercepts and Relationship of Lines from a Graph</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Interactive Visualizer -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-6 space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <p class="text-xs text-slate-600 font-semibold">Explore two lines dynamically on a 1-unit to 1-unit grid with live parallel/perpendicular mode locks</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col items-center lg:col-span-2">
+                        <canvas id="lineCanvas" width="520" height="300" class="w-full max-w-xl bg-slate-900 rounded-lg shadow-inner"></canvas>
+                        <!-- Legend overlay -->
+                        <div class="flex items-center justify-center gap-4 mt-2 text-[11px] font-bold text-slate-600 flex-wrap">
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-500 inline-block"></span> Line 1 ($L_1$)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Line 2 ($L_2$)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> Intersection Point</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-xs font-bold text-slate-700">
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-3">
+                            <span class="text-indigo-800 font-extrabold block text-sm border-b pb-1">Plotter Controls</span>
+                            
+                            <div class="space-y-3 font-normal text-xs">
+                                <div>
+                                    <div class="flex justify-between items-center mb-1">
+                                        <label class="font-semibold text-slate-700">$L_1$ Gradient ($m_1$):</label>
+                                        <span id="val-m1" class="font-bold font-mono text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">2</span>
+                                    </div>
+                                    <input type="range" id="slider-m1" min="-4" max="4" step="0.5" value="2" oninput="drawCanvasLine()" class="w-full accent-indigo-600 cursor-pointer">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-center mb-1">
+                                        <label class="font-semibold text-slate-700">$L_1$ Intercept ($c_1$):</label>
+                                        <span id="val-c1" class="font-bold font-mono text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">1</span>
+                                    </div>
+                                    <input type="range" id="slider-c1" min="-5" max="5" step="1" value="1" oninput="drawCanvasLine()" class="w-full accent-indigo-600 cursor-pointer">
+                                </div>
+                                
+                                <div class="pt-2 border-t border-slate-200 space-y-2">
+                                    <label class="block font-semibold text-slate-700 text-xs">Set Line 2 ($L_2$) Relationship:</label>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button onclick="setMode('parallel')" id="btn-parallel" class="py-1.5 px-2 bg-indigo-600 text-white rounded font-bold text-[11px] shadow transition">Parallel</button>
+                                        <button onclick="setMode('perpendicular')" id="btn-perpendicular" class="py-1.5 px-2 bg-slate-200 text-slate-700 rounded font-bold text-[11px] transition">Perpendicular</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Real-time Readout Card -->
+                            <div class="bg-slate-900 text-white p-3 rounded-lg space-y-1.5 font-mono text-[11px] shadow-sm">
+                                <p class="text-amber-400 font-bold text-xs">Live Line Calculations:</p>
+                                <div class="flex justify-between border-b border-slate-800 pb-1">
+                                    <span class="text-slate-400">$L_1$ Equation:</span>
+                                    <span id="live-l1" class="text-indigo-300 font-bold">y = 2x + 1</span>
+                                </div>
+                                <div class="flex justify-between border-b border-slate-800 pb-1">
+                                    <span class="text-slate-400">$L_2$ Equation:</span>
+                                    <span id="live-l2" class="text-emerald-300 font-bold">y = 2x - 3</span>
+                                </div>
+                                <div class="flex justify-between border-b border-slate-800 pb-1">
+                                    <span class="text-amber-300">Relationship:</span>
+                                    <span id="live-rel" class="text-amber-200 font-bold">PARALLEL ($m_1 = m_2$)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sky-300">Intersection:</span>
+                                    <span id="live-intersect" class="text-sky-200 font-bold">None (Parallel)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Length of a Line Segment -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-amber-500"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-700 text-xl font-black">4</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Length of a Line Segment</h2>
+                    <p class="text-sm text-slate-500">Using the 2D distance formula derived from Pythagoras' theorem.</p>
+                </div>
+            </div>
+
+            <!-- Distance Formula Overview Card -->
+            <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-5 mb-6 space-y-4">
+                <div class="flex items-center gap-2 text-amber-900 font-bold text-sm">
+                    <i class="fa-solid fa-ruler text-amber-600 text-base"></i>
+                    <span>Distance Formula Overview</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+                    <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-1.5">
+                        <span class="font-bold text-amber-900 font-sans block text-sm">Pythagoras on Coordinate Grid</span>
+                        <p class="text-slate-700">Horizontal run: $\Delta x = |x_2 - x_1|$</p>
+                        <p class="text-slate-700">Vertical rise: $\Delta y = |y_2 - y_1|$</p>
+                        <p class="text-amber-800 font-bold font-sans">Formula: $d = \sqrt{(\Delta x)^2 + (\Delta y)^2} = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$</p>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-1.5">
+                        <span class="font-bold text-amber-900 font-sans block text-sm">Example Distance Step</span>
+                        <p class="text-slate-700">Points $A(1, 3)$ and $B(5, 10)$:</p>
+                        <p class="text-slate-700">$\Delta x = 5 - 1 = 4, \quad \Delta y = 10 - 3 = 7$</p>
+                        <p class="text-amber-800 font-bold font-sans">$d = \sqrt{4^2 + 7^2} = \sqrt{16 + 49} = \sqrt{65} \approx \mathbf{8.06}$</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 3: Segment Length Drills -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                <span class="px-2.5 py-0.5 bg-amber-600 text-white rounded font-bold text-[10px] uppercase tracking-wider block w-max">Task 3: Distance Calculations</span>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-bold">
+                    
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-700 block">a) Distance between \((2, 1)\) and \((5, 5)\).</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t3a"></i>
+                            <input type="text" id="t3a" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                            <button onclick="checkAnswer('t3a', ['5', 'd=5'])" class="px-2.5 py-1 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-700 block">b) Distance between \((-1, 2)\) and \((7, 8)\).</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t3b"></i>
+                            <input type="text" id="t3b" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                            <button onclick="checkAnswer('t3b', ['10', 'd=10'])" class="px-2.5 py-1 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-700 block">c) Distance between \((4, -1)\) and \((7, 7)\) (to 2 dp).</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t3c"></i>
+                            <input type="text" id="t3c" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                            <button onclick="checkAnswer('t3c', ['8.54', 'sqrt(73)'])" class="px-2.5 py-1 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-700 block">d) Perimeter of square with vertices \((0,0), (3,4), (-4,3), (-1,7)\).</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t3d"></i>
+                            <input type="text" id="t3d" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                            <button onclick="checkAnswer('t3d', ['20', 'p=20'])" class="px-2.5 py-1 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: GCSE Exam Matrix & Enclosed Areas -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-teal-600"></div>
+            <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center text-teal-700 text-xl font-black">5</div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Area Enclosed by Lines &amp; GCSE Exam Matrix</h2>
+                        <p class="text-sm text-slate-500">Calculating triangle areas enclosed between lines and axes plus exam-style reasoning.</p>
+                    </div>
+                </div>
+                <button onclick="revealAllSolutions()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold text-xs transition-all shadow flex items-center gap-2">
+                    <i class="fa-solid fa-eye"></i> Show All Solutions
+                </button>
+            </div>
+
+            <!-- Concept Card: Enclosed Area -->
+            <div class="bg-teal-50/80 border-2 border-teal-200 rounded-2xl p-5 mb-6 space-y-4">
+                <div class="flex items-center gap-2 text-teal-900 font-bold text-sm">
+                    <i class="fa-solid fa-draw-polygon text-teal-600 text-base"></i>
+                    <span>Area of Region Enclosed by Line &amp; Axes</span>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                    A line crossing both coordinate axes forms a right-angled triangle with the origin $(0, 0)$.
+                </p>
+                <div class="bg-white p-3.5 rounded-xl border border-teal-200 font-mono text-xs space-y-1">
+                    <p class="font-sans font-bold text-teal-900">Formula for line $ax + by = c$ with axes:</p>
+                    <p>1. Find $y$-intercept ($x=0 \implies y = \frac{c}{b}$).</p>
+                    <p>2. Find $x$-intercept ($y=0 \implies x = \frac{c}{a}$).</p>
+                    <p class="font-bold text-emerald-800">$$\text{Area} = \frac{1}{2} \times \text{base} \times \text{height} = \frac{1}{2} \left| \frac{c}{a} \right| \left| \frac{c}{b} \right|$$</p>
+                </div>
+            </div>
+
+            <!-- Task 4: Exam & Applied Grid Challenges -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-6">
+                
+                <!-- Progress Check: Grid Questions -->
+                <div class="space-y-4">
+                    <span class="px-2.5 py-0.5 bg-indigo-700 text-white rounded font-bold text-[10px] uppercase tracking-wider block w-max">Progress Check: Grid-Based Graphs</span>
+                    <p class="text-xs text-slate-600 font-medium">Examine each coordinate grid below, identify line properties, and write equations or answers:</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-bold">
+                        
+                        <!-- Grid Question 1 -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between shadow-sm">
+                            <div>
+                                <span class="text-indigo-900 block text-xs font-extrabold mb-1">Grid A: Line $L_1$ &amp; Parallel $L_2$ through (0, 3)</span>
+                                <p class="text-slate-500 text-[11px] font-normal mb-2">$L_1: y = 2x - 1$. Find equation of parallel $L_2$.</p>
+
+                                <div class="bg-slate-900 p-2 rounded-lg flex justify-center mb-3">
+                                    <svg viewBox="0 0 200 160" class="w-full h-36">
+                                        <g stroke="#334155" stroke-width="0.8">
+                                            <line x1="20" y1="20" x2="180" y2="20"/>
+                                            <line x1="20" y1="45" x2="180" y2="45"/>
+                                            <line x1="20" y1="70" x2="180" y2="70"/>
+                                            <line x1="20" y1="95" x2="180" y2="95"/>
+                                            <line x1="20" y1="120" x2="180" y2="120"/>
+                                            <line x1="20" y1="145" x2="180" y2="145"/>
+
+                                            <line x1="20" y1="20" x2="20" y2="145"/>
+                                            <line x1="52" y1="20" x2="52" y2="145"/>
+                                            <line x1="84" y1="20" x2="84" y2="145"/>
+                                            <line x1="116" y1="20" x2="116" y2="145"/>
+                                            <line x1="148" y1="20" x2="148" y2="145"/>
+                                            <line x1="180" y1="20" x2="180" y2="145"/>
+                                        </g>
+                                        <line x1="20" y1="120" x2="180" y2="120" stroke="#94a3b8" stroke-width="2"/>
+                                        <line x1="52" y1="20" x2="52" y2="145" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="172" y="115" fill="#cbd5e1" font-size="9" font-weight="bold">x</text>
+                                        <text x="56" y="28" fill="#cbd5e1" font-size="9" font-weight="bold">y</text>
+                                        <!-- L1 -->
+                                        <line x1="20" y1="140" x2="132" y2="28" stroke="#6366f1" stroke-width="2.5"/>
+                                        <!-- L2 parallel -->
+                                        <line x1="20" y1="100" x2="132" y2="20" stroke="#10b981" stroke-width="2.5"/>
+                                        <circle cx="52" cy="70" r="4" fill="#f59e0b"/>
+                                        <text x="60" y="68" fill="#fbbf24" font-size="8">(0,3)</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="block text-slate-700 text-[11px]">Equation of $L_2$ ($y=mx+c$):</label>
+                                <div class="flex items-center justify-between gap-2">
+                                    <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t4e"></i>
+                                    <input type="text" id="t4e" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                                    <button onclick="checkAnswer('t4e', ['y=2x+3', 'y=2x + 3'])" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Grid Question 2 -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between shadow-sm">
+                            <div>
+                                <span class="text-indigo-900 block text-xs font-extrabold mb-1">Grid B: Perpendicular Lines at (0, 4)</span>
+                                <p class="text-slate-500 text-[11px] font-normal mb-2">$L_1: y = 2x + 4$. Find equation of perpendicular $L_2$ through (0, 4).</p>
+
+                                <div class="bg-slate-900 p-2 rounded-lg flex justify-center mb-3">
+                                    <svg viewBox="0 0 200 160" class="w-full h-36">
+                                        <g stroke="#334155" stroke-width="0.8">
+                                            <line x1="20" y1="20" x2="180" y2="20"/>
+                                            <line x1="20" y1="45" x2="180" y2="45"/>
+                                            <line x1="20" y1="70" x2="180" y2="70"/>
+                                            <line x1="20" y1="95" x2="180" y2="95"/>
+                                            <line x1="20" y1="120" x2="180" y2="120"/>
+                                            <line x1="20" y1="145" x2="180" y2="145"/>
+
+                                            <line x1="20" y1="20" x2="20" y2="145"/>
+                                            <line x1="52" y1="20" x2="52" y2="145"/>
+                                            <line x1="84" y1="20" x2="84" y2="145"/>
+                                            <line x1="116" y1="20" x2="116" y2="145"/>
+                                            <line x1="148" y1="20" x2="148" y2="145"/>
+                                            <line x1="180" y1="20" x2="180" y2="145"/>
+                                        </g>
+                                        <line x1="20" y1="120" x2="180" y2="120" stroke="#94a3b8" stroke-width="2"/>
+                                        <line x1="52" y1="20" x2="52" y2="145" stroke="#94a3b8" stroke-width="2"/>
+                                        <text x="172" y="115" fill="#cbd5e1" font-size="9" font-weight="bold">x</text>
+                                        <text x="56" y="28" fill="#cbd5e1" font-size="9" font-weight="bold">y</text>
+                                        <!-- L1 -->
+                                        <line x1="20" y1="109" x2="116" y2="20" stroke="#6366f1" stroke-width="2.5"/>
+                                        <!-- L2 perp -->
+                                        <line x1="20" y1="30" x2="148" y2="94" stroke="#ef4444" stroke-width="2.5"/>
+                                        <circle cx="52" cy="45" r="4" fill="#f59e0b"/>
+                                        <text x="60" y="42" fill="#fbbf24" font-size="8">(0,4)</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="block text-slate-700 text-[11px]">Equation of $L_2$ ($y=mx+c$):</label>
+                                <div class="flex items-center justify-between gap-2">
+                                    <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t4f"></i>
+                                    <input type="text" id="t4f" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                                    <button onclick="checkAnswer('t4f', ['y=-0.5x+4', 'y=-1/2x+4', 'y=-0.5x + 4'])" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Grid Question 3 -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between shadow-sm">
+                            <div>
+                                <span class="text-indigo-900 block text-xs font-extrabold mb-1">Grid C: Enclosed Area of $2x + 5y = 20$</span>
+                                <p class="text-slate-500 text-[11px] font-normal mb-2">Find area of triangle formed by $2x + 5y = 20$ and coordinate axes.</p>
+
+                                <div class="bg-slate-900 p-2 rounded-lg flex justify-center mb-3">
+                                    <svg viewBox="0 0 200 160" class="w-full h-36">
+                                        <g stroke="#334155" stroke-width="0.8">
+                                            <line x1="20" y1="20" x2="180" y2="20"/>
+                                            <line x1="20" y1="45" x2="180" y2="45"/>
+                                            <line x1="20" y1="70" x2="180" y2="70"/>
+                                            <line x1="20" y1="95" x2="180" y2="95"/>
+                                            <line x1="20" y1="120" x2="180" y2="120"/>
+                                            <line x1="20" y1="145" x2="180" y2="145"/>
+
+                                            <line x1="20" y1="20" x2="20" y2="145"/>
+                                            <line x1="52" y1="20" x2="52" y2="145"/>
+                                            <line x1="84" y1="20" x2="84" y2="145"/>
+                                            <line x1="116" y1="20" x2="116" y2="145"/>
+                                            <line x1="148" y1="20" x2="148" y2="145"/>
+                                            <line x1="180" y1="20" x2="180" y2="145"/>
+                                        </g>
+                                        <!-- Axis -->
+                                        <line x1="20" y1="120" x2="180" y2="120" stroke="#94a3b8" stroke-width="2"/>
+                                        <line x1="52" y1="20" x2="52" y2="145" stroke="#94a3b8" stroke-width="2"/>
+                                        <!-- Enclosed Triangle Fill -->
+                                        <polygon points="52,120 52,45 148,120" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="2"/>
+                                        <circle cx="52" cy="45" r="4" fill="#f59e0b"/>
+                                        <text x="58" y="42" fill="#fbbf24" font-size="8">(0,4)</text>
+                                        <circle cx="148" cy="120" r="4" fill="#38bdf8"/>
+                                        <text x="132" y="112" fill="#38bdf8" font-size="8">(10,0)</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="block text-slate-700 text-[11px]">Enclosed Area (units$^2$):</label>
+                                <div class="flex items-center justify-between gap-2">
+                                    <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t4g"></i>
+                                    <input type="text" id="t4g" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                                    <button onclick="checkAnswer('t4g', ['20', 'area=20'])" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Applied GCSE Exam Questions -->
+                <div class="space-y-3 pt-4 border-t border-slate-200">
+                    <span class="px-2.5 py-0.5 bg-slate-800 text-white rounded font-bold text-[10px] uppercase tracking-wider block w-max">Task 4: GCSE Exam Challenges</span>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-bold">
+                        
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <span class="text-slate-700 block">a) 📜 GCSE Exam Question: Line \(L_1: y=3x-2\) and \(L_2: 3y-9x+5=0\). Are they parallel? (Yes/No)</span>
+                            <div class="flex items-center justify-between gap-2">
+                                <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t4a"></i>
+                                <input type="text" id="t4a" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                                <button onclick="checkAnswer('t4a', ['yes', 'true'])" class="px-2.5 py-1 bg-slate-800 text-white text-[10px] rounded hover:bg-slate-900">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <span class="text-slate-700 block">b) 📜 GCSE Exam Question: Find line parallel to \(4x+2y=13\) through \((3, -1)\) as \(ax+by=c\).</span>
+                            <div class="flex items-center justify-between gap-2">
+                                <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t4b"></i>
+                                <input type="text" id="t4b" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                                <button onclick="checkAnswer('t4b', ['2x+y=5', '2x + y = 5'])" class="px-2.5 py-1 bg-slate-800 text-white text-[10px] rounded hover:bg-slate-900">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <span class="text-slate-700 block">c) 🎓 GCSE Exam Question: Line \(L_1\) through \((4, 5)\) and \((7, 11)\). Line \(L_2: 2y=3x-1\). Do they intersect? (Yes/No)</span>
+                            <div class="flex items-center justify-between gap-2">
+                                <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t4c"></i>
+                                <input type="text" id="t4c" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                                <button onclick="checkAnswer('t4c', ['yes', 'true'])" class="px-2.5 py-1 bg-slate-800 text-white text-[10px] rounded hover:bg-slate-900">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <span class="text-slate-700 block">d) 🎓 GCSE Exam Question: Find line perpendicular to \(y=2x+2\) through \((4, 7)\) as \(ax+by+c=0\).</span>
+                            <div class="flex items-center justify-between gap-2">
+                                <i class="fa-solid fa-circle-notch text-slate-300" id="icon-t4d"></i>
+                                <input type="text" id="t4d" placeholder="Answer..." class="w-full border p-1 rounded text-center font-mono">
+                                <button onclick="checkAnswer('t4d', ['x+2y-18=0', 'x + 2y - 18 = 0'])" class="px-2.5 py-1 bg-slate-800 text-white text-[10px] rounded hover:bg-slate-900">Mark</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-12 text-center text-xs text-slate-500 border-t border-slate-200 pt-6">
+        <p>&copy; STEMATRIX Education - GCSE Mathematics Suite</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        let currentMode = 'parallel'; // 'parallel' or 'perpendicular'
+
+        function setMode(mode) {
+            currentMode = mode;
+            const btnP = document.getElementById('btn-parallel');
+            const btnPerp = document.getElementById('btn-perpendicular');
+            
+            if (mode === 'parallel') {
+                btnP.className = 'py-1.5 px-2 bg-indigo-600 text-white rounded font-bold text-[11px] shadow transition';
+                btnPerp.className = 'py-1.5 px-2 bg-slate-200 text-slate-700 rounded font-bold text-[11px] transition';
+            } else {
+                btnP.className = 'py-1.5 px-2 bg-slate-200 text-slate-700 rounded font-bold text-[11px] transition';
+                btnPerp.className = 'py-1.5 px-2 bg-emerald-600 text-white rounded font-bold text-[11px] shadow transition';
+            }
+            drawCanvasLine();
+        }
+
+        function drawCanvasLine() {
+            const canvas = document.getElementById('lineCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            const m1 = parseFloat(document.getElementById('slider-m1').value);
+            const c1 = parseFloat(document.getElementById('slider-c1').value);
+
+            document.getElementById('val-m1').textContent = m1;
+            document.getElementById('val-c1').textContent = c1;
+
+            let m2, c2;
+            if (currentMode === 'parallel') {
+                m2 = m1;
+                c2 = c1 - 4; // Shift down by 4
+            } else {
+                m2 = m1 === 0 ? 999 : -1 / m1;
+                c2 = 2; // Fixed anchor for L2 perp
+            }
+
+            // Update UI equations text
+            const fmtEq = (m, c) => {
+                let eqStr = 'y = ';
+                if (m === 0) return `y = ${c}`;
+                if (m === 1) eqStr += 'x';
+                else if (m === -1) eqStr += '-x';
+                else eqStr += `${Number.isInteger(m) ? m : m.toFixed(2)}x`;
+                if (c > 0) eqStr += ` + ${c}`;
+                else if (c < 0) eqStr += ` - ${Math.abs(c)}`;
+                return eqStr;
+            };
+
+            document.getElementById('live-l1').textContent = fmtEq(m1, c1);
+            document.getElementById('live-l2').textContent = fmtEq(m2, c2);
+
+            if (currentMode === 'parallel') {
+                document.getElementById('live-rel').textContent = 'PARALLEL (m1 = m2)';
+                document.getElementById('live-intersect').textContent = 'None (Parallel)';
+            } else {
+                document.getElementById('live-rel').textContent = 'PERPENDICULAR (m1 · m2 = -1)';
+                if (m1 !== m2) {
+                    const xi = (c2 - c1) / (m1 - m2);
+                    const yi = m1 * xi + c1;
+                    document.getElementById('live-intersect').textContent = `(${xi.toFixed(1)}, ${yi.toFixed(1)})`;
+                }
+            }
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Coordinate mapping (center origin)
+            const cx = w / 2;
+            const cy = h / 2;
+            const scale = 25; // 25px = 1 unit
+
+            const toX = (x) => cx + x * scale;
+            const toY = (y) => cy - y * scale;
+
+            // 1. Grid Background (1 unit = 25px)
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let xVal = -12; xVal <= 12; xVal++) {
+                const px = toX(xVal);
+                if (px >= 0 && px <= w) { ctx.moveTo(px, 0); ctx.lineTo(px, h); }
+            }
+            for (let yVal = -8; yVal <= 8; yVal++) {
+                const py = toY(yVal);
+                if (py >= 0 && py <= h) { ctx.moveTo(0, py); ctx.lineTo(w, py); }
+            }
+            ctx.stroke();
+
+            // 2. Axes
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, cy); ctx.lineTo(w, cy); // x-axis
+            ctx.moveTo(cx, 0); ctx.lineTo(cx, h); // y-axis
+            ctx.stroke();
+
+            // Arrowheads & labels
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '9px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            for (let xVal = -10; xVal <= 10; xVal++) {
+                if (xVal === 0) continue;
+                const px = toX(xVal);
+                if (px >= 15 && px <= w - 15) {
+                    ctx.fillText(xVal.toString(), px, cy + 4);
+                }
+            }
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            for (let yVal = -5; yVal <= 5; yVal++) {
+                if (yVal === 0) continue;
+                const py = toY(yVal);
+                if (py >= 15 && py <= h - 15) {
+                    ctx.fillText(yVal.toString(), cx - 5, py);
+                }
+            }
+
+            // 3. Draw Line 1 (Indigo)
+            const drawLine = (m, c, color) => {
+                const x1 = -12, y1 = m * x1 + c;
+                const x2 = 12, y2 = m * x2 + c;
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(toX(x1), toY(y1));
+                ctx.lineTo(toX(x2), toY(y2));
+                ctx.stroke();
+            };
+
+            drawLine(m1, c1, '#6366f1'); // Line 1
+            drawLine(m2, c2, '#10b981'); // Line 2
+
+            // Highlight intersection if perpendicular
+            if (currentMode === 'perpendicular' && m1 !== m2) {
+                const xi = (c2 - c1) / (m1 - m2);
+                const yi = m1 * xi + c1;
+                const px = toX(xi);
+                const py = toY(yi);
+
+                if (px >= 0 && px <= w && py >= 0 && py <= h) {
+                    ctx.fillStyle = '#ef4444';
+                    ctx.beginPath();
+                    ctx.arc(px, py, 6, 0, 2 * Math.PI);
+                    ctx.fill();
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        function checkAnswer(inputId, validAnswers) {
+            const inputEl = document.getElementById(inputId);
+            const iconEl = document.getElementById('icon-' + inputId);
+            if (!inputEl) return;
+
+            const rawVal = inputEl.value.trim();
+            if (!rawVal) {
+                showToast("Empty Answer", "Please type an answer before checking.", "info");
+                return;
+            }
+
+            const cleanedVal = cleanExpr(rawVal);
+            const isCorrect = validAnswers.some(ans => cleanExpr(ans) === cleanedVal);
+
+            if (isCorrect) {
+                inputEl.className = "w-full border-2 border-indigo-500 bg-indigo-50 p-1 rounded text-center font-mono font-bold text-indigo-800";
+                if (iconEl) {
+                    iconEl.className = "fa-solid fa-circle-check text-indigo-500 text-base";
+                }
+                if (!completedTasks.has(inputId)) {
+                    completedTasks.add(inputId);
+                    updateProgress();
+                    showToast("Correct!", "Well done! Your answer is accurate.", "success");
+                }
+            } else {
+                inputEl.className = "w-full border-2 border-rose-500 bg-rose-50 p-1 rounded text-center font-mono font-bold text-rose-800";
+                if (iconEl) {
+                    iconEl.className = "fa-solid fa-circle-xmark text-rose-500 text-base";
+                }
+                showToast("Not Quite", "Check your fraction syntax or equation format.", "error");
+            }
+        }
+
+        function cleanExpr(str) {
+            return str.toString()
+                .toLowerCase()
+                .replace(/\s+/g, '')
+                .replace(/\*+/g, '')
+                .replace(/\\/g, '');
+        }
+
+        const TOTAL_TASKS = 22;
+        const completedTasks = new Set();
+
+        function updateProgress() {
+            const count = completedTasks.size;
+            document.getElementById('progress-score').textContent = `${count} / ${TOTAL_TASKS} Tasks Completed`;
+            const percentage = (count / TOTAL_TASKS) * 100;
+            document.getElementById('progress-bar-fill').style.width = percentage + '%';
+            document.getElementById('stars-count').textContent = count * 10;
+        }
+
+        function showToast(title, message, type = 'info') {
+            const toast = document.getElementById('notification-toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastTitle.textContent = title;
+            toastMsg.textContent = message;
+
+            if (type === 'success') {
+                toastIcon.className = 'p-1 rounded-full bg-indigo-500 text-white';
+                toastIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+            } else if (type === 'error') {
+                toastIcon.className = 'p-1 rounded-full bg-rose-500 text-white';
+                toastIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                toastIcon.className = 'p-1 rounded-full bg-indigo-600 text-white';
+                toastIcon.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+            }
+
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            toast.classList.add('translate-x-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-x-0', 'opacity-100');
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 3000);
+        }
+
+        function revealAllSolutions() {
+            const answers = {
+                't1a': 'yes',
+                't1b': 'y=5x-4',
+                't1c': 'y=3x+4',
+                't1d': 'y=-3x+11',
+                't2a': '-1/4',
+                't2b': 'perpendicular',
+                't2c': 'y=-0.5x+6',
+                't2d': 'y=-1/3x+5',
+                't3a': '5',
+                't3b': '10',
+                't3c': '8.54',
+                't3d': '20',
+                't4a': 'yes',
+                't4b': '2x+y=5',
+                't4c': 'yes',
+                't4d': 'x+2y-18=0',
+                't4e': 'y=2x+3',
+                't4f': 'y=-0.5x+4',
+                't4g': '20'
+            };
+
+            for (let id in answers) {
+                const inputEl = document.getElementById(id);
+                if (inputEl) {
+                    inputEl.value = answers[id];
+                    checkAnswer(id, [answers[id]]);
+                }
+            }
+            showToast("Solutions Revealed", "All parallel and perpendicular line answers have been filled.", "info");
+        }
+
+        // DOM Loaded initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('input[type="text"]');
+            inputs.forEach(input => {
+                input.addEventListener('keyup', (e) => {
+                    if (e.key === 'Enter') {
+                        const button = input.nextElementSibling;
+                        if (button && button.tagName === 'BUTTON') {
+                            button.click();
+                        }
+                    }
+                });
+            });
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+
+            drawCanvasLine();
+        });
+    </script>
+</body>
+</html>
